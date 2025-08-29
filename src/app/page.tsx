@@ -128,11 +128,11 @@ export default function Home() {
             <nav className={styles.heroNav}>
               <a href="#energy-storage">Energy Storage</a>
               <Link href="/bharat-bms" className={styles.heroNavLink}>BharatBMS</Link>
-              <a href="/about">About</a>
-              <a href="/blog">Blog</a>
-              <a href="/whitepapers">Whitepapers</a>
+              <Link href="/about">About</Link>
+              <Link href="/blog">Blog</Link>
+              <Link href="/whitepapers">Whitepapers</Link>
             </nav>
-            <a className={styles.customerPortalBtn} href="/customer-portal">Customer Portal</a>
+            <Link className={styles.customerPortalBtn} href="/customer-portal">Customer Portal</Link>
           </header>
           <main className={`${styles.heroMain} ${showHeroText ? styles.fadeInUp : styles.hidden}`}>
             <h1 className={styles.heroTitle}>Introducing BharatBMS</h1>
