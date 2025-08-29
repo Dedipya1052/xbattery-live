@@ -3,7 +3,8 @@ import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { BlogPost, getBlogPostBySlug } from "@/lib/contentful";
+import type { BlogPost } from "@/lib/contentful";
+import { getBlogPostBySlug } from "@/lib/contentful";
 import styles from "../../page.module.css";
 
 function Navbar() {
