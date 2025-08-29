@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import styles from "./page.module.css";
 import Link from "next/link";
+import { BlogPost, getBlogPosts } from "@/lib/contentful";
+import BlogCard from "@/components/BlogCard";
 
 const howItWorksTabs = [
   {
@@ -34,6 +36,7 @@ export default function Home() {
   const [showHeroText, setShowHeroText] = useState(false);
   const [showVideoText, setShowVideoText] = useState(false);
   const [numModules, setNumModules] = useState(3);
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
 
   const totalKwh = numModules * 5;
 
@@ -89,6 +92,20 @@ export default function Home() {
       clearTimeout(heroTextTimer);
       animatedElements.forEach((el) => observer.unobserve(el));
     };
+  }, []);
+
+  // Fetch blog posts
+  useEffect(() => {
+    const fetchBlogPosts = async () => {
+      try {
+        const posts = await getBlogPosts();
+        setBlogPosts(posts);
+      } catch (error) {
+        console.error('Error fetching blog posts:', error);
+      }
+    };
+
+    fetchBlogPosts();
   }, []);
 
   return (
@@ -292,45 +309,12 @@ export default function Home() {
           <span className={styles.animatedGradientText}>Latest Blogs</span>
         </h2>
         <div className={styles.blogsGrid}>
-          <a className={`${styles.blogCard} ${styles.hoverLift}`} href="https://xbattery.energy/blog/switched-capacitor-baseges.ctfassets.net/6d-active-balancing" target="_blank" rel="noopener noreferrer">
-            <img className={styles.blogCardImg} src="https://images.ctfassets.net/6sce2o5alp4f/7qua5Ajg4XjONgGXfMUP2O/9f59ae04553ddd188a781be8d73921b5/download__6_.png" alt="Switched Capacitor Based Active Balancing" />
-            <div className={styles.blogCardInfo}>
-              <div className={styles.blogCardMeta}>
-                <span className={styles.blogCardDate}>Jul 7, 2025</span>
-                <span className={styles.blogCardTag}>Active Balancing</span>
-              </div>
-              <h3 className={styles.blogCardTitle}>Switched Capacitor Based Active Balancing: A Guide</h3>
-              <p className={styles.blogCardDesc}>Active charge balancing in Li-ion battery packs improves efficiency, battery life, and safety. Learn how it works and why...</p>
-              <span className={styles.blogCardReadMore}>Read More →</span>
-            </div>
-          </a>
-          <a className={`${styles.blogCard} ${styles.hoverLift}`} href="https://xbattery.energy/blog/active-charge-balancing-of-li-ion-battery-packs-an-in-depth-guide" target="_blank" rel="noopener noreferrer">
-            <img className={styles.blogCardImg} src="https://images.ctfassets.net/6sce2o5alp4f/5NRrXUhV8MDubEcNGn1Gxo/a3617941cb4ccc144b719338b3949580/Active_Charge_Balancing_of_Li-ion_Batteries__1_.png" alt="Active Charge Balancing of Li-ion Batteries" />
-            <div className={styles.blogCardInfo}>
-              <div className={styles.blogCardMeta}>
-                <span className={styles.blogCardDate}>May 15, 2025</span>
-                <span className={styles.blogCardTag}>Li-ion Battery Packs</span>
-              </div>
-              <h3 className={styles.blogCardTitle}>Active Charge Balancing of Li-ion Batteries: A Guide</h3>
-              <p className={styles.blogCardDesc}>Active charge balancing in Li-ion battery packs improves efficiency, battery life, and safety. Learn how it works and why...</p>
-              <span className={styles.blogCardReadMore}>Read More →</span>
-            </div>
-          </a>
-          <a className={`${styles.blogCard} ${styles.hoverLift}`} href="https://xbattery.energy/blog/the-role-of-contactors-in-battery-energy-storage-systems-bess-and-battery" target="_blank" rel="noopener noreferrer">
-            <img className={styles.blogCardImg} src="https://images.ctfassets.net/6sce2o5alp4f/XN6IYw3E9lFuVIxCcF3ZL/12fa91d0b12bf91584ec692abc7e687a/Untitled_design.png" alt="Role of Contactors in BESS and BMS" />
-            <div className={styles.blogCardInfo}>
-              <div className={styles.blogCardMeta}>
-                <span className={styles.blogCardDate}>Apr 2, 2025</span>
-                <span className={styles.blogCardTag}>BESS</span>
-              </div>
-              <h3 className={styles.blogCardTitle}>Role of Contactors in BESS and BMS</h3>
-              <p className={styles.blogCardDesc}>In a BESS, contactors (K1–K4) manage safe connections for charging and discharging. The BMS controls them, enabling pr...</p>
-              <span className={styles.blogCardReadMore}>Read More →</span>
-            </div>
-          </a>
+          {blogPosts.slice(0, 3).map((post) => (
+            <BlogCard key={post.slug} post={post} />
+          ))}
         </div>
         <div className={styles.blogsButtonWrap}>
-          <a className={styles.blogsViewAllBtn} href="#">View All Blogs →</a>
+          <Link className={styles.blogsViewAllBtn} href="/blog">View All Blogs →</Link>
         </div>
       </section>
 

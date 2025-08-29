@@ -60,6 +60,263 @@
   animation: fadeInUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
+/* Blog Components */
+.blogCardImgContainer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+
+.blogCardImg {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.blogCard:hover .blogCardImg {
+  transform: scale(1.05);
+}
+
+/* Blog Page Styles */
+.blogHeroSection {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 80px 20px;
+  text-align: center;
+  color: white;
+}
+
+.blogHeroContent {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.blogHeroTitle {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.blogHeroSubtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.blogPostsSection {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.loadingContainer {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.loadingSpinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.errorContainer {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.errorMessage {
+  color: #e74c3c;
+  margin-bottom: 20px;
+}
+
+.retryButton {
+  background: #667eea;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.3s ease;
+}
+
+.retryButton:hover {
+  background: #5a6fd8;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+/* Blog Post Page Styles */
+.blogPostHeader {
+  background: #f8f9fa;
+  padding: 60px 20px;
+}
+
+.blogPostContainer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.blogPostMeta {
+  margin-bottom: 20px;
+}
+
+.backToBlog {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.backToBlog:hover {
+  text-decoration: underline;
+}
+
+.blogPostDate {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.blogPostTags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.blogPostTag {
+  background: #667eea;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.blogPostTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.blogPostExcerpt {
+  font-size: 1.2rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.blogPostAuthor {
+  color: #888;
+  font-style: italic;
+}
+
+.blogPostImage {
+  padding: 40px 20px;
+}
+
+.blogPostImageContainer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.blogPostFeaturedImage {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.blogPostContent {
+  padding: 60px 20px;
+}
+
+.blogPostBody {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+.blogPostBody h1,
+.blogPostBody h2,
+.blogPostBody h3,
+.blogPostBody h4,
+.blogPostBody h5,
+.blogPostBody h6 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.blogPostBody p {
+  margin-bottom: 1.5rem;
+}
+
+.blogPostBody ul,
+.blogPostBody ol {
+  margin-bottom: 1.5rem;
+  padding-left: 2rem;
+}
+
+.blogPostBody li {
+  margin-bottom: 0.5rem;
+}
+
+.blogPostBody blockquote {
+  border-left: 4px solid #667eea;
+  padding-left: 1rem;
+  margin: 2rem 0;
+  font-style: italic;
+  color: #666;
+}
+
+.relatedPostsSection {
+  background: #f8f9fa;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.relatedPostsTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.relatedPostsSubtitle {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.viewAllPostsBtn {
+  background: #667eea;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.3s ease;
+}
+
+.viewAllPostsBtn:hover {
+  background: #5a6fd8;
+}
+
 /* About Page Styles */
 .aboutHeroSection {
   position: relative;
